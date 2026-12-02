@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar v5 — odds-calibrated launch board</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Radar <span class="v">v5</span></h1>
+    <p class="sub">An odds-calibrated launch board: every protocol that records no token, ranked by expected value — launch odds &times; implied FDV.</p>
+  </div>
+  <div class="chips" id="chips"><span class="chip">loading…</span></div>
+</header>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search a protocol…" aria-label="Search protocols">
+  <select id="status" aria-label="Status filter">
+    <option value="all">All 342 rows</option>
+    <option value="candidate">Launch candidates</option>
+    <option value="set-aside">Set aside</option>
+  </select>
+  <select id="category" aria-label="Category filter"><option value="all">All categories</option></select>
+  <select id="sort" aria-label="Sort order">
+    <option value="ev">Sort: expected value</option>
+    <option value="fdv">Sort: implied FDV</option>
+    <option value="odds">Sort: launch odds</option>
+    <option value="tvl">Sort: TVL</option>
+  </select>
+</section>
+
+<p class="count" id="count"></p>
+
+<main>
+  <section id="detail" class="detail" hidden>
+    <h2 id="d-name"></h2>
+    <p id="d-status" class="d-status"></p>
+    <div class="grid" id="d-grid"></div>
+    <h3>How this number was made</h3>
+    <p id="d-made" class="d-made"></p>
+    <h3>Farm plan — 7 steps</h3>
+    <ol id="d-steps" class="steps"></ol>
+  </section>
+
+  <table id="board">
+    <thead><tr>
+      <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+      <th data-k="chains">Chains</th><th data-k="tvl" class="num">TVL</th>
+      <th data-k="fdv" class="num">Implied FDV</th><th data-k="odds" class="num">Launch odds</th>
+      <th data-k="ev" class="num">Expected value</th><th class="num">80% interval</th>
+    </tr></thead>
+    <tbody id="rows"><tr><td colspan="9">Loading the board…</td></tr></tbody>
+  </table>
+
+  <section class="method">
+    <h2>How the board is made</h2>
+    <p id="m-text">Loading the methodology…</p>
+    <h2>Integrity strip</h2>
+    <ul class="strip">
+      <li>“Records no token” is what the snapshot says — never proof that a token does not exist.</li>
+      <li>The odds are a propensity fitted on the snapshot’s record, not a forecast of a launch.</li>
+      <li>Every implied value is an order of magnitude with an interval, not a price target.</li>
+      <li>Gas and bridge fees are estimates at the snapshot date, not quotes.</li>
+      <li>The board’s numbers are this entry’s own claim, never make.fun’s.</li>
+    </ul>
+    <p class="fine">Data: DefiLlama public API, snapshot as of <span id="m-asof">—</span>. Full method, fitted
+    coefficients and held-out results: MODEL.md beside this page. The board ranks only the protocols
+    that record no token; the <span id="m-live">—</span> protocols that already record a token are not ranked.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
